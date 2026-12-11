@@ -1,0 +1,112 @@
+<svg viewBox="0 0 800 900" width="800" height="900" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="navyBg" cx="50%" cy="46%" r="70%">
+      <stop offset="0%" stop-color="#13386b"/>
+      <stop offset="55%" stop-color="#0a2145"/>
+      <stop offset="100%" stop-color="#051229"/>
+    </radialGradient>
+    <radialGradient id="scleraGrad" cx="50%" cy="48%" r="54%">
+      <stop offset="0%" stop-color="#dbeafe"/>
+      <stop offset="68%" stop-color="#bfdbfe"/>
+      <stop offset="100%" stop-color="#60a5fa" stop-opacity="0.75"/>
+    </radialGradient>
+    <radialGradient id="irisOuter" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#071a38"/>
+      <stop offset="48%" stop-color="#1d4ed8"/>
+      <stop offset="78%" stop-color="#0284c7"/>
+      <stop offset="93%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#0f2942"/>
+    </radialGradient>
+    <radialGradient id="irisGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#5eead4" stop-opacity="0.45"/>
+      <stop offset="60%" stop-color="#38bdf8" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#0a2145" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="lidCurve" x1="110" y1="360" x2="690" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#93c5fd"/>
+      <stop offset="100%" stop-color="#2dd4bf"/>
+    </linearGradient>
+    <clipPath id="eyeOpening">
+      <path d="M105 430C190 295 295 245 400 245C505 245 610 295 695 430C610 565 505 615 400 615C295 615 190 565 105 430Z"/>
+    </clipPath>
+    <filter id="softGlow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="14" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Deep Navy Background -->
+  <rect width="800" height="900" fill="url(#navyBg)"/>
+
+  <!-- Ambient Halo Behind Eye -->
+  <circle cx="400" cy="430" r="290" fill="url(#irisGlow)"/>
+  <circle cx="400" cy="430" r="250" stroke="#38bdf8" stroke-opacity="0.14" stroke-width="1.5" stroke-dasharray="8 8"/>
+  <circle cx="400" cy="430" r="320" stroke="#60a5fa" stroke-opacity="0.09" stroke-width="1"/>
+
+  <!-- Subtle Navy Tech Grid Arcs -->
+  <path d="M80 180C180 120 300 95 400 95C500 95 620 120 720 180" stroke="#38bdf8" stroke-opacity="0.16" stroke-width="1.5"/>
+  <path d="M80 680C180 740 300 765 400 765C500 765 620 740 720 680" stroke="#2dd4bf" stroke-opacity="0.14" stroke-width="1.5"/>
+
+  <!-- Eye Outer Shadow & Glow -->
+  <path d="M95 430C184 286 292 234 400 234C508 234 616 286 705 430C616 574 508 626 400 626C292 626 184 574 95 430Z" fill="#041024" fill-opacity="0.65"/>
+
+  <!-- Clipped Eye Interior -->
+  <g clip-path="url(#eyeOpening)">
+    <!-- Soft Luminous Sclera -->
+    <rect x="95" y="230" width="610" height="400" fill="url(#scleraGrad)"/>
+
+    <!-- Delicate Retinal/Sclera Vessel Lines (Artistic & Subtle) -->
+    <path d="M120 420C165 408 205 415 245 430M135 452C180 456 210 448 248 442" stroke="#60a5fa" stroke-opacity="0.32" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M680 420C635 408 595 415 555 430M665 452C620 456 590 448 552 442" stroke="#60a5fa" stroke-opacity="0.32" stroke-width="1.8" stroke-linecap="round"/>
+
+    <!-- Iris Outer Shadow -->
+    <circle cx="400" cy="430" r="142" fill="#071936" fill-opacity="0.45"/>
+
+    <!-- Main Navy-Azure Iris -->
+    <circle cx="400" cy="430" r="132" fill="url(#irisOuter)" stroke="#7dd3fc" stroke-width="2.5"/>
+
+    <!-- Radial Iris Texture Lines -->
+    <g stroke="#bae6fd" stroke-opacity="0.34" stroke-width="1.5" stroke-linecap="round">
+      <line x1="400" y1="306" x2="400" y2="338"/>
+      <line x1="400" y1="522" x2="400" y2="554"/>
+      <line x1="276" y1="430" x2="308" y2="430"/>
+      <line x1="492" y1="430" x2="524" y2="430"/>
+      <line x1="312" y1="342" x2="335" y2="365"/>
+      <line x1="465" y1="495" x2="488" y2="518"/>
+      <line x1="488" y1="342" x2="465" y2="365"/>
+      <line x1="335" y1="495" x2="312" y2="518"/>
+      <line x1="352" y1="316" x2="365" y2="345"/>
+      <line x1="448" y1="316" x2="435" y2="345"/>
+      <line x1="352" y1="544" x2="365" y2="515"/>
+      <line x1="448" y1="544" x2="435" y2="515"/>
+      <line x1="286" y1="382" x2="315" y2="395"/>
+      <line x1="514" y1="382" x2="485" y2="395"/>
+      <line x1="286" y1="478" x2="315" y2="465"/>
+      <line x1="514" y1="478" x2="485" y2="465"/>
+    </g>
+
+    <!-- Inner Collarette Ring -->
+    <circle cx="400" cy="430" r="88" stroke="#5eead4" stroke-opacity="0.55" stroke-width="1.8" stroke-dasharray="4 4"/>
+
+    <!-- Deep Navy Pupil -->
+    <circle cx="400" cy="430" r="56" fill="#030b1a" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1.5"/>
+
+    <!-- Corneal Light Reflections -->
+    <ellipse cx="428" cy="396" rx="22" ry="14" transform="rotate(-24 428 396)" fill="#ffffff" fill-opacity="0.92" filter="url(#softGlow)"/>
+    <circle cx="372" cy="462" r="7" fill="#bae6fd" fill-opacity="0.72"/>
+    <circle cx="445" cy="422" r="4.5" fill="#ffffff" fill-opacity="0.8"/>
+
+    <!-- Upper Eyelid Inner Shadow -->
+    <path d="M105 430C190 295 295 245 400 245C505 245 610 295 695 430C610 315 505 272 400 272C295 272 190 315 105 430Z" fill="#061630" fill-opacity="0.55"/>
+  </g>
+
+  <!-- Crisp Eyelid Contour -->
+  <path d="M105 430C190 295 295 245 400 245C505 245 610 295 695 430C610 565 505 615 400 615C295 615 190 565 105 430Z" stroke="url(#lidCurve)" stroke-width="3.5" filter="url(#softGlow)"/>
+
+  <!-- Precision AI Focus Brackets -->
+  <path d="M225 275H200V300M575 275H600V300M225 585H200V560M575 585H600V560" stroke="#5eead4" stroke-opacity="0.65" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

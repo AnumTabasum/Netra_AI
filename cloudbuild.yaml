@@ -1,0 +1,22 @@
+steps:
+  - name: 'gcr.io/cloud-builders/docker'
+    args: ['build', '-t', 'gcr.io/$PROJECT_ID/netra-ai', '.']
+  - name: 'gcr.io/cloud-builders/docker'
+    args: ['push', 'gcr.io/$PROJECT_ID/netra-ai']
+  - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk'
+    entrypoint: gcloud
+    args:
+      - run
+      - deploy
+      - netra-ai
+      - --image
+      - gcr.io/$PROJECT_ID/netra-ai
+      - --region
+      - asia-south1
+      - --allow-unauthenticated
+      - --set-env-vars
+      - GEMINI_MODEL=gemini-3.5-flash-lite
+      - --set-secrets
+      - GEMINI_API_KEY=GEMINI_API_KEY:latest
+images:
+  - gcr.io/$PROJECT_ID/netra-ai

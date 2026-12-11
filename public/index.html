@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NetraAI — Eye Screening for Every Village</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- LOGIN / AUTH SCREEN (LEFT: NAVY BLUE EYE HERO COVER, RIGHT: SIMPLE LOGIN) -->
+  <section id="auth-view" class="auth-view">
+    <div class="auth-split">
+      <!-- LEFT SIDE: FULL-COVER NAVY BLUE EYE VISUAL -->
+      <article class="auth-eye-cover" aria-label="NetraAI Overview">
+        <img src="/eye-hero.svg" alt="Deep navy blue artistic human eye screening visual" class="eye-cover-img" />
+        <div class="eye-cover-overlay">
+          <div class="eye-cover-top">
+            <span class="glass-pill">NetraAI &bull; Gemini Vision</span>
+          </div>
+          <div class="eye-cover-bottom">
+            <h1 class="eye-cover-title">Early eye screening for every village.</h1>
+            <p class="eye-cover-text">
+              Instant diabetic eye triage, doctor referrals, and voice guidance in 11 Indian languages.
+            </p>
+            <div class="eye-cover-chips">
+              <span class="glass-chip">Snap Photo</span>
+              <span class="glass-chip">AI Triage</span>
+              <span class="glass-chip">Local Voice</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- RIGHT SIDE: SIMPLE LOGIN CARD -->
+      <div class="auth-card auth-card-simple">
+        <div class="auth-brand">
+          <div class="logo-mark logo-mark-lg" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="28" height="28" fill="none">
+              <path d="M2 16C5.5 9.5 10.5 6.5 16 6.5C21.5 6.5 26.5 9.5 30 16C26.5 22.5 21.5 25.5 16 25.5C10.5 25.5 5.5 22.5 2 16Z" stroke="currentColor" stroke-width="2.2"/>
+              <circle cx="16" cy="16" r="5" fill="currentColor"/>
+              <circle cx="17.5" cy="14.5" r="1.4" fill="#ffffff"/>
+            </svg>
+          </div>
+          <div>
+            <h2 class="auth-title">Welcome to NetraAI</h2>
+            <p class="muted auth-subtitle">Sign in to start screening</p>
+          </div>
+        </div>
+
+        <!-- Login Form -->
+        <form id="login-form" class="auth-form">
+          <div class="field">
+            <label for="login-username">Username</label>
+            <input id="login-username" type="text" placeholder="asha or doctor" required autocomplete="username" />
+          </div>
+
+          <div class="field">
+            <label for="login-password">Password</label>
+            <input id="login-password" type="password" placeholder="Password" required autocomplete="current-password" />
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full" id="login-submit-btn">Sign In</button>
+
+          <div class="demo-row">
+            <span class="muted">1-click demo:</span>
+            <button type="button" class="btn btn-outline btn-xs" id="fill-asha-btn">ASHA Worker</button>
+            <button type="button" class="btn btn-outline btn-xs" id="fill-doctor-btn">Doctor</button>
+          </div>
+
+          <div class="auth-switch">
+            <button type="button" class="link-btn" id="tab-register-btn" data-auth-tab="register">New worker? Create account</button>
+          </div>
+        </form>
+
+        <!-- Register Form -->
+        <form id="register-form" class="auth-form hidden">
+          <div class="field">
+            <label for="reg-fullname">Full Name</label>
+            <input id="reg-fullname" type="text" placeholder="e.g. Kavita Sharma" required />
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="reg-username">Username</label>
+              <input id="reg-username" type="text" placeholder="kavita_asha" required />
+            </div>
+            <div class="field">
+              <label for="reg-role">Role</label>
+              <select id="reg-role">
+                <option value="ASHA Health Worker">ASHA Health Worker</option>
+                <option value="Community Health Officer">Community Health Officer</option>
+                <option value="Ophthalmologist">Ophthalmologist</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="reg-location">Village / PHC</label>
+              <input id="reg-location" type="text" placeholder="e.g. Kheri PHC" />
+            </div>
+            <div class="field">
+              <label for="reg-password">Password</label>
+              <input id="reg-password" type="password" minlength="4" placeholder="Min 4 chars" required />
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full" id="register-submit-btn">Create Account</button>
+
+          <div class="auth-switch">
+            <button type="button" class="link-btn" id="tab-login-btn" data-auth-tab="login">Already have an account? Sign In</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN APP SHELL -->
+  <div id="app-view" class="app-view hidden">
+    <!-- TOP NAVIGATION BAR -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="topbar-left">
+          <div class="logo-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="26" height="26" fill="none">
+              <path d="M2 16C5.5 9.5 10.5 6.5 16 6.5C21.5 6.5 26.5 9.5 30 16C26.5 22.5 21.5 25.5 16 25.5C10.5 25.5 5.5 22.5 2 16Z" stroke="currentColor" stroke-width="2.2"/>
+              <circle cx="16" cy="16" r="5" fill="currentColor"/>
+              <circle cx="17.5" cy="14.5" r="1.4" fill="#ffffff"/>
+            </svg>
+          </div>
+          <div>
+            <div class="brand-name">NetraAI</div>
+            <div class="brand-sub">Village Eye Screening</div>
+          </div>
+        </div>
+
+        <nav class="main-nav" aria-label="Primary Navigation">
+          <button type="button" class="nav-btn active" data-view="screening">
+            <span class="nav-dot"></span>Eye Screening
+          </button>
+          <button type="button" class="nav-btn" data-view="agent">
+            Gemini Agent &amp; Text Gen
+          </button>
+          <button type="button" class="nav-btn" data-view="reports">
+            Reports &amp; History <span id="nav-report-count" class="count-pill">0</span>
+          </button>
+          <button type="button" class="nav-btn" data-view="about">
+            How It Works
+          </button>
+        </nav>
+
+        <div class="topbar-right">
+          <button type="button" id="gemini-status-btn" class="status-pill status-missing" title="Configure Gemini API Key">
+            <span class="status-dot"></span>
+            <span id="gemini-status-label">Connect Gemini Key</span>
+          </button>
+
+          <div class="user-chip">
+            <div class="user-avatar" id="user-avatar">A</div>
+            <div class="user-meta">
+              <div id="user-fullname" class="user-name">User</div>
+              <div id="user-role" class="user-role">Role</div>
+            </div>
+          </div>
+
+          <button type="button" id="logout-btn" class="btn btn-ghost btn-sm">Logout</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- GEMINI API KEY CONFIGURATION BANNER / MODAL -->
+    <div id="api-key-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="api-modal-title">
+      <div class="modal-card">
+        <div class="modal-header">
+          <div>
+            <h3 id="api-modal-title">Live Gemini API Configuration</h3>
+            <p class="muted">Keys stay in server runtime memory or environment secrets — never hardcoded in source files.</p>
+          </div>
+          <button type="button" class="icon-close" id="close-api-modal" aria-label="Close">&times;</button>
+        </div>
+
+        <div class="modal-body">
+          <div class="api-status-box" id="api-modal-status">Checking backend status...</div>
+
+          <div class="field">
+            <label for="gemini-key-input">Google Gemini API Key</label>
+            <input id="gemini-key-input" type="password" placeholder="AIza..." autocomplete="off" />
+          </div>
+
+          <div class="field">
+            <label for="gemini-model-select">Gemini Model</label>
+            <select id="gemini-model-select">
+              <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (Recommended - Fast Multimodal)</option>
+              <option value="gemini-3.5-flash">gemini-3.5-flash (Multimodal &amp; Reasoning)</option>
+              <option value="gemini-3.5-pro">gemini-3.5-pro (Deep Clinical Reasoning)</option>
+            </select>
+          </div>
+
+          <div class="modal-actions">
+            <button type="button" id="save-gemini-key-btn" class="btn btn-primary">Save Key</button>
+            <button type="button" id="test-gemini-key-btn" class="btn btn-outline">Test Live API</button>
+            <button type="button" id="clear-gemini-key-btn" class="btn btn-ghost">Reset to Env</button>
+          </div>
+          <div id="api-test-output" class="api-test-output hidden"></div>
+        </div>
+      </div>
+    </div>
+
+    <main class="main-content">
+      <!-- INLINE GEMINI API KEY QUICK-CONNECT BAR -->
+      <form id="gemini-setup-bar" class="gemini-setup-bar hidden">
+        <div class="setup-bar-info">
+          <span class="status-dot setup-dot"></span>
+          <div>
+            <strong>Connect Live Gemini API Key</strong>
+            <small class="muted">Required for live eye screening &amp; Gemini text agent. Saved locally in <code>.env</code> (never in code).</small>
+          </div>
+        </div>
+        <div class="setup-bar-controls">
+          <input id="inline-gemini-key" type="password" placeholder="Paste Gemini API key (AIza...)" autocomplete="off" required />
+          <button type="submit" id="inline-connect-btn" class="btn btn-primary btn-sm">Connect &amp; Verify</button>
+          <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Get Free Key</a>
+        </div>
+      </form>
+
+      <!-- VIEW 1: EYE SCREENING (CAPTURE -> ANALYSE -> TRIAGE -> SPEAK) -->
+      <section id="view-screening" class="view-section">
+        <!-- 4-Step Progress Bar -->
+        <div class="workflow-bar" aria-label="Screening Progress">
+          <div class="wf-step active" id="wf-step-1">
+            <span class="wf-num">1</span>
+            <div>
+              <strong>Capture</strong>
+              <small>Eye photo &amp; history</small>
+            </div>
+          </div>
+          <div class="wf-arrow">&rsaquo;</div>
+          <div class="wf-step" id="wf-step-2">
+            <span class="wf-num">2</span>
+            <div>
+              <strong>Analyse</strong>
+              <small>Gemini multimodal vision</small>
+            </div>
+          </div>
+          <div class="wf-arrow">&rsaquo;</div>
+          <div class="wf-step" id="wf-step-3">
+            <span class="wf-num">3</span>
+            <div>
+              <strong>Triage</strong>
+              <small>Low / Moderate / Urgent</small>
+            </div>
+          </div>
+          <div class="wf-arrow">&rsaquo;</div>
+          <div class="wf-step" id="wf-step-4">
+            <span class="wf-num">4</span>
+            <div>
+              <strong>Speak</strong>
+              <small>Voice in local language</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="screening-grid">
+          <!-- LEFT COLUMN: UPLOAD & PATIENT DETAILS -->
+          <div class="panel">
+            <div class="panel-header">
+              <h2>1. Capture Eye Photo &amp; Patient History</h2>
+              <span class="tag-pill">Under 1 minute</span>
+            </div>
+
+            <form id="screening-form">
+              <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Upload eye photograph">
+                <input id="eye-image-input" type="file" accept="image/*" capture="environment" class="sr-only" />
+                <div id="dropzone-empty" class="dropzone-empty">
+                  <div class="upload-icon">
+                    <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.8">
+                      <path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
+                      <polyline points="16 8 12 4 8 8"/>
+                      <line x1="12" y1="4" x2="12" y2="15"/>
+                    </svg>
+                  </div>
+                  <p><strong>Tap to take eye photo or upload image</strong></p>
+                  <p class="muted">Supports JPG, PNG, WebP (fundus or close-up eye photo)</p>
+                  <div class="dropzone-btns">
+                    <button type="button" class="btn btn-primary btn-sm" id="choose-file-btn">Choose Image / Camera</button>
+                  </div>
+                </div>
+
+                <div id="dropzone-preview" class="dropzone-preview hidden">
+                  <img id="preview-img" alt="Uploaded eye preview" />
+                  <div class="preview-bar">
+                    <span id="preview-meta" class="preview-meta">image.jpg</span>
+                    <div class="preview-actions">
+                      <button type="button" class="btn btn-outline btn-xs" id="zoom-preview-btn">Zoom</button>
+                      <button type="button" class="btn btn-ghost btn-xs" id="clear-image-btn">Change Photo</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="field-row">
+                <div class="field">
+                  <label for="patient-name">Patient Name / ID</label>
+                  <input id="patient-name" type="text" placeholder="e.g. Ramesh Kumar" required />
+                </div>
+                <div class="field">
+                  <label for="patient-age">Age (years)</label>
+                  <input id="patient-age" type="number" min="1" max="120" placeholder="e.g. 56" required />
+                </div>
+              </div>
+
+              <div class="field-row">
+                <div class="field">
+                  <label for="patient-village">Village / PHC</label>
+                  <input id="patient-village" type="text" placeholder="e.g. Rampur Village" />
+                </div>
+                <div class="field">
+                  <label for="diabetes-years">Years with Diabetes</label>
+                  <input id="diabetes-years" type="number" min="0" max="80" placeholder="e.g. 8" />
+                </div>
+              </div>
+
+              <div class="field-row">
+                <div class="field">
+                  <label for="blood-sugar">Recent Blood Sugar / HbA1c</label>
+                  <input id="blood-sugar" type="text" placeholder="e.g. 240 mg/dL or 8.4%" />
+                </div>
+                <div class="field">
+                  <label for="voice-language">Patient Voice Language</label>
+                  <select id="voice-language">
+                    <option value="hi">Hindi (हिन्दी)</option>
+                    <option value="ur">Urdu (اردو)</option>
+                    <option value="te">Telugu (తెలుగు)</option>
+                    <option value="ta">Tamil (தமிழ்)</option>
+                    <option value="bn">Bengali (বাংলা)</option>
+                    <option value="mr">Marathi (मराठी)</option>
+                    <option value="gu">Gujarati (ગુજરાતી)</option>
+                    <option value="kn">Kannada (ಕನ್ನಡ)</option>
+                    <option value="ml">Malayalam (മലയാളം)</option>
+                    <option value="pa">Punjabi (ਪੰਜਾਬੀ)</option>
+                    <option value="en">English</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field">
+                <label>Reported Eye Symptoms</label>
+                <div class="chip-group" id="symptoms-group">
+                  <label class="chip-check"><input type="checkbox" value="Blurred vision" /><span>Blurred vision</span></label>
+                  <label class="chip-check"><input type="checkbox" value="Floaters or dark spots" /><span>Floaters / dark spots</span></label>
+                  <label class="chip-check"><input type="checkbox" value="Eye pain or redness" /><span>Eye pain / redness</span></label>
+                  <label class="chip-check"><input type="checkbox" value="Difficulty seeing at night" /><span>Night vision trouble</span></label>
+                  <label class="chip-check"><input type="checkbox" value="Sudden vision drop" /><span>Sudden vision drop</span></label>
+                </div>
+              </div>
+
+              <button type="submit" id="run-screen-btn" class="btn btn-primary btn-full btn-lg">
+                Analyse with Live Gemini Vision
+              </button>
+            </form>
+          </div>
+
+          <!-- RIGHT COLUMN: REPORT RESULT CARD & VOICE -->
+          <div class="panel" id="result-panel">
+            <div class="panel-header">
+              <h2>2. Triage Report &amp; Voice Guidance</h2>
+              <div class="header-actions hidden" id="report-export-actions">
+                <button type="button" class="btn btn-outline btn-xs" id="print-report-btn">Print Referral</button>
+                <button type="button" class="btn btn-outline btn-xs" id="send-to-agent-btn">Ask Gemini Agent</button>
+              </div>
+            </div>
+
+            <!-- Empty state -->
+            <div id="result-empty" class="result-empty">
+              <div class="empty-illustration">
+                <svg viewBox="0 0 64 64" width="56" height="56" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="32" cy="32" r="24" opacity="0.25"/>
+                  <path d="M12 32C17 22 24 18 32 18C40 18 47 22 52 32C47 42 40 46 32 46C24 46 17 42 12 32Z"/>
+                  <circle cx="32" cy="32" r="6"/>
+                </svg>
+              </div>
+              <h3>Ready for Patient Screening</h3>
+              <p class="muted">
+                Upload an eye photograph and enter the patient's age and diabetes history.
+                NetraAI calls the Gemini API to classify risk as <strong>Low</strong>, <strong>Moderate</strong>, or <strong>Urgent</strong>,
+                generates a doctor referral note, and speaks guidance in the patient's language.
+              </p>
+            </div>
+
+            <!-- Loading state -->
+            <div id="result-loading" class="result-loading hidden">
+              <div class="spinner"></div>
+              <h3>Gemini is analysing eye photo &amp; history...</h3>
+              <p class="muted">Checking visual warning signs, triaging urgency, and preparing local-language voice guidance.</p>
+            </div>
+
+            <!-- Actual Report Card -->
+            <div id="result-card" class="result-card hidden">
+              <div id="risk-banner" class="risk-banner risk-low">
+                <div>
+                  <div class="risk-eyebrow">TRIAGE RISK LEVEL</div>
+                  <div class="risk-title" id="res-risk-level">LOW</div>
+                </div>
+                <div class="risk-meta-right">
+                  <span class="quality-badge" id="res-image-quality">Image: Good</span>
+                  <span class="report-id-pill" id="res-report-id">NTR-000</span>
+                </div>
+              </div>
+
+              <!-- Risk Severity Meter Bar -->
+              <div class="severity-meter">
+                <div class="severity-labels">
+                  <span>Low Risk</span>
+                  <span id="res-risk-score-text">Score: 18/100</span>
+                  <span>Urgent Referral</span>
+                </div>
+                <div class="severity-track">
+                  <div id="res-risk-bar" class="severity-fill" style="width: 18%"></div>
+                </div>
+              </div>
+
+              <div class="result-section">
+                <h4>Simple Explanation</h4>
+                <p id="res-explanation"></p>
+              </div>
+
+              <div class="result-section">
+                <h4>Warning Signs &amp; Risk Factors</h4>
+                <ul id="res-warning-signs" class="bullet-list"></ul>
+              </div>
+
+              <!-- Live Voice / Speak Card -->
+              <div class="voice-box">
+                <div class="voice-header">
+                  <div>
+                    <strong>Patient Voice Guidance</strong>
+                    <span class="lang-tag" id="res-voice-lang">Hindi</span>
+                  </div>
+                  <div class="voice-controls">
+                    <button type="button" class="btn btn-primary btn-sm" id="play-voice-btn">&#9654; Speak to Patient</button>
+                    <button type="button" class="btn btn-outline btn-sm" id="stop-voice-btn">Stop</button>
+                  </div>
+                </div>
+                <p id="res-voice-script" class="voice-script"></p>
+                <div class="voice-rate-row">
+                  <label for="voice-rate">Voice speed:</label>
+                  <input type="range" id="voice-rate" min="0.7" max="1.2" step="0.05" value="0.95" />
+                  <span id="voice-rate-val">0.95x</span>
+                  <span id="voice-status-note" class="muted"></span>
+                </div>
+              </div>
+
+              <div class="result-section">
+                <h4>Recommended Next Steps</h4>
+                <ol id="res-next-steps" class="step-list"></ol>
+              </div>
+
+              <div class="referral-box" id="referral-box">
+                <div class="referral-header">
+                  <h4>Doctor Referral Summary</h4>
+                  <button type="button" class="btn btn-outline btn-xs" id="copy-referral-btn">Copy Note</button>
+                </div>
+                <p id="res-referral-summary"></p>
+              </div>
+
+              <div class="disclaimer-note" id="res-disclaimer">
+                Screening support only, not a medical diagnosis. Every Urgent case must be referred to an eye specialist.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: GEMINI AGENT & TEXT GENERATOR -->
+      <section id="view-agent" class="view-section hidden">
+        <div class="agent-layout">
+          <div class="panel">
+            <div class="panel-header">
+              <h2>Gemini Health Agent &amp; Text Generator</h2>
+              <span class="tag-pill">Live Gemini API</span>
+            </div>
+            <p class="muted">
+              Generate tailored ophthalmology referral letters, patient counseling scripts in local languages,
+              ASHA field checklists, or ask clinical triage follow-up questions.
+            </p>
+
+            <div class="field">
+              <label>Generator Mode</label>
+              <div class="mode-pills" id="agent-modes">
+                <button type="button" class="mode-pill active" data-mode="chat">Health Assistant Chat</button>
+                <button type="button" class="mode-pill" data-mode="referral_letter">Doctor Referral Letter</button>
+                <button type="button" class="mode-pill" data-mode="patient_counseling">Patient Counseling Script</button>
+                <button type="button" class="mode-pill" data-mode="asha_checklist">ASHA Field Checklist</button>
+                <button type="button" class="mode-pill" data-mode="village_awareness">Village Camp Notice</button>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="agent-language">Output Language</label>
+                <select id="agent-language">
+                  <option value="en">English</option>
+                  <option value="hi">Hindi (हिन्दी)</option>
+                  <option value="ur">Urdu (اردو)</option>
+                  <option value="te">Telugu (తెలుగు)</option>
+                  <option value="ta">Tamil (தமிழ்)</option>
+                  <option value="bn">Bengali (বাংলা)</option>
+                  <option value="mr">Marathi (मराठी)</option>
+                  <option value="gu">Gujarati (ગુજરાતી)</option>
+                  <option value="kn">Kannada (ಕನ್ನಡ)</option>
+                  <option value="ml">Malayalam (മലയാളം)</option>
+                  <option value="pa">Punjabi (ਪੰਜਾਬੀ)</option>
+                </select>
+              </div>
+              <div class="field checkbox-align">
+                <label class="chip-check">
+                  <input type="checkbox" id="include-report-context" />
+                  <span>Attach latest screening report context</span>
+                </label>
+                <small class="muted" id="agent-context-hint">No active screening report selected yet.</small>
+              </div>
+            </div>
+
+            <div class="quick-prompts">
+              <span class="muted">Try quick prompts:</span>
+              <button type="button" class="prompt-chip" data-prompt="Write a warm counseling message for a 60-year-old diabetic farmer explaining why regular eye screening prevents blindness.">Counseling for farmer</button>
+              <button type="button" class="prompt-chip" data-prompt="Draft a formal urgent ophthalmology referral letter for a patient with 12 years of diabetes and sudden blurred vision.">Urgent referral letter</button>
+              <button type="button" class="prompt-chip" data-prompt="Give ASHA workers a 6-step checklist for capturing a clear eye photo in a village home with a smartphone.">Photo capture checklist</button>
+            </div>
+
+            <form id="agent-form">
+              <div class="field">
+                <label for="agent-prompt">Your Prompt or Question</label>
+                <textarea id="agent-prompt" rows="4" placeholder="Ask Gemini anything about diabetic eye care, or describe the document/script to generate..." required></textarea>
+              </div>
+              <button type="submit" id="agent-submit-btn" class="btn btn-primary btn-full">Generate with Gemini Agent</button>
+            </form>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <h2>Generated Output &amp; Agent Feed</h2>
+              <button type="button" class="btn btn-ghost btn-xs" id="clear-agent-feed-btn">Clear Feed</button>
+            </div>
+            <div id="agent-feed" class="agent-feed">
+              <div class="result-empty">
+                <h3>Gemini Agent Ready</h3>
+                <p class="muted">Select a generator mode, choose a language (English, Hindi, Telugu, or Urdu), and submit a prompt to generate live clinical text.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: REPORTS & HISTORY -->
+      <section id="view-reports" class="view-section hidden">
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <span class="kpi-label">Total Screened</span>
+            <strong id="kpi-total">0</strong>
+          </div>
+          <div class="kpi-card kpi-low">
+            <span class="kpi-label">Low Risk</span>
+            <strong id="kpi-low">0</strong>
+          </div>
+          <div class="kpi-card kpi-mod">
+            <span class="kpi-label">Moderate Risk</span>
+            <strong id="kpi-moderate">0</strong>
+          </div>
+          <div class="kpi-card kpi-urgent">
+            <span class="kpi-label">Urgent Referrals</span>
+            <strong id="kpi-urgent">0</strong>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header reports-toolbar">
+            <h2>Patient Screening Reports</h2>
+            <div class="toolbar-controls">
+              <input type="search" id="reports-search" placeholder="Search patient, village, or ID..." />
+              <select id="reports-filter">
+                <option value="ALL">All Risk Levels</option>
+                <option value="Urgent">Urgent Only</option>
+                <option value="Moderate">Moderate Only</option>
+                <option value="Low">Low Only</option>
+              </select>
+              <button type="button" class="btn btn-outline btn-sm" id="refresh-reports-btn">Refresh</button>
+            </div>
+          </div>
+
+          <div id="reports-list" class="reports-list">
+            <div class="result-empty">
+              <p class="muted">No screening reports recorded yet. Complete an eye screening to see reports here.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 4: HOW IT WORKS / IMPACT -->
+      <section id="view-about" class="view-section hidden">
+        <div class="panel">
+          <div class="panel-header">
+            <h2>NetraAI: Architecture &amp; Mission</h2>
+            <span class="tag-pill">Google Cloud Run Ready</span>
+          </div>
+          <div class="about-grid">
+            <div class="about-card">
+              <h3>1. Multimodal Vision</h3>
+              <p>Health workers capture an eye photograph on any phone. The backend sends the image directly to Gemini's vision model without hardcoded results.</p>
+            </div>
+            <div class="about-card">
+              <h3>2. Clinical Reasoning</h3>
+              <p>Gemini combines the eye photograph with patient age, diabetes duration, blood sugar, and reported symptoms to determine Low, Moderate, or Urgent risk.</p>
+            </div>
+            <div class="about-card">
+              <h3>3. Voice in Local Languages</h3>
+              <p>Patients hear clear, reassuring guidance in Hindi, Telugu, Urdu, or English right on the health worker's device.</p>
+            </div>
+            <div class="about-card">
+              <h3>4. Specialist Referral Loop</h3>
+              <p>Doctors see prioritized Urgent cases with structured referral summaries and can record review notes back on the report.</p>
+            </div>
+          </div>
+          <div class="responsible-strip">
+            <strong>Safety &amp; Security:</strong> API keys are kept strictly in environment variables / Cloud Run Secrets or runtime session memory — never in frontend or backend source code.
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- IMAGE LIGHTBOX -->
+  <div id="lightbox-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="lightbox-card">
+      <button type="button" class="icon-close lightbox-close" id="close-lightbox" aria-label="Close">&times;</button>
+      <img id="lightbox-img" alt="Zoomed eye photo" />
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
